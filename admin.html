@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin — ECourts Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
+      .tile { background: var(--panel); border: 1px solid rgba(255,255,255,.06); border-radius: 12px; padding: 14px; }
+      .tbl { width: 100%; border-collapse: collapse; }
+      .tbl th, .tbl td { text-align: left; padding: 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; }
+      .modal .dialog { width: min(820px, 96vw); background: var(--panel); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 14px; }
+      pre { white-space: pre-wrap; background: #0e1620; border: 1px solid rgba(255,255,255,.06); border-radius: 10px; padding: 10px; }
+      .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <div class="topbar">
+        <h2>Query Logs & Statistics</h2>
+        <a class="btn" href="index.html">← Back to Scraper</a>
+      </div>
+
+      <div class="stats">
+        <div class="tile">Total Queries<br><b id="stat-total">-</b></div>
+        <div class="tile">Successful<br><b id="stat-success">-</b></div>
+        <div class="tile">Failed<br><b id="stat-failed">-</b></div>
+        <div class="tile">Success Rate<br><b id="stat-rate">-</b></div>
+      </div>
+
+      <div class="section">
+        <h3>Recent Query Logs</h3>
+        <table class="tbl" id="logsTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>State</th>
+              <th>District</th>
+              <th>Case Number</th>
+              <th>Status</th>
+              <th>Raw JSON</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="jsonModal" class="modal">
+      <div class="dialog">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;">Raw JSON Response</h3>
+          <button class="btn" id="closeModal">✕</button>
+        </div>
+        <pre id="jsonPre"></pre>
+      </div>
+    </div>
+
+    <script>
+      const key = 'ec_logs_v1';
+      function loadLogs(){
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+        catch { return []; }
+      }
+      function render(){
+        const logs = loadLogs();
+        const tbody = document.querySelector('#logsTable tbody');
+        tbody.innerHTML = '';
+        logs.forEach(l => {
+          const ts = new Date(l.time);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${ts.toLocaleString()}</td><td>${l.state||'-'}</td><td>${l.district||'-'}</td><td>${l.case||'-'}</td><td>${l.status}</td><td><a href=\"#\" class=\"link view-json\">View JSON</a></td>`;
+          tr.querySelector('.view-json').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('jsonPre').textContent = JSON.stringify(l.json ?? { error: l.error || 'No data' }, null, 2);
+            document.getElementById('jsonModal').style.display = 'flex';
+          });
+          tbody.appendChild(tr);
+        });
+        const total = logs.length;
+        const success = logs.filter(l => l.status === 'Success').length;
+        const failed = total - success;
+        const rate = total ? Math.round(success / total * 100) + '%' : '-';
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-success').textContent = success;
+        document.getElementById('stat-failed').textContent = failed;
+        document.getElementById('stat-rate').textContent = rate;
+      }
+      render();
+      window.addEventListener('storage', (e) => { if (e.key === key) render(); });
+      document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('jsonModal').style.display = 'none';
+      });
+      document.getElementById('jsonModal').addEventListener('click', (e) => {
+        if (e.target.id === 'jsonModal') e.currentTarget.style.display = 'none';
+      });
+    </script>
+  </body>
+  </html>
+
+

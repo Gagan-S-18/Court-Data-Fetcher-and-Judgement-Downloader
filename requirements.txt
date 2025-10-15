@@ -1,0 +1,3 @@
+# No Python package requirements for this project – it's a static HTML/CSS/JS demo.
+# If you plan to add Python-based tooling, list packages here (one per line), e.g.:
+# Flask==2.3.2

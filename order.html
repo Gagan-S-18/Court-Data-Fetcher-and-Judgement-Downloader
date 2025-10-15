@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order PDF (Demo)</title>
+    <style>
+      body { margin: 0; font-family: Georgia, 'Times New Roman', serif; }
+      .toolbar { position: sticky; top:0; background:#111; color:#fff; padding:8px 12px; display:flex; gap:8px; align-items:center; }
+      .toolbar a { color:#9bd; text-decoration:none; }
+      .doc { max-width: 900px; margin: 16px auto; padding: 40px; background: white; color: #111; border: 1px solid #e5e7eb; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+      .right { text-align:right; }
+      .sign { margin-top: 48px; }
+      @media print { .toolbar { display:none; } .doc { margin: 0; border: 0; box-shadow:none; } }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="#" onclick="window.print()">🖨️ Print</a>
+      <a href="index.html">Back</a>
+    </div>
+    <div class="doc">
+      <div class="right">22.7.2025</div>
+      <p>Present: Sh. Jai Singh, learned counsel for the petitioner.</p>
+      <p>Office report seen. It be registered.</p>
+      <p>Let notice be issued to the respondent for 18.9.2025.</p>
+      <div class="sign right">
+        <div>(Preeti Thakur)</div>
+        <div>Principal Judge (District Judge)</div>
+        <div>Family Court Chamba - H.P.</div>
+      </div>
+    </div>
+  </body>
+  </html>
+
+

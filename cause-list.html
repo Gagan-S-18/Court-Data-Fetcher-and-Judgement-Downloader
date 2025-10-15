@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cause List (Demo)</title>
+    <style>
+      :root{ --ink:#111827; --muted:#4b5563; --rule:#e5e7eb; }
+      *{ box-sizing:border-box }
+      body{ margin:0; color:var(--ink); font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Arial }
+      .toolbar{ position:sticky; top:0; background:#0f172a; color:#e5e7eb; padding:8px 12px; display:flex; gap:8px; align-items:center }
+      .toolbar a{ color:#93c5fd; text-decoration:none }
+      .sheet{ max-width:1000px; margin:16px auto; background:#fff; border:1px solid var(--rule); box-shadow:0 6px 24px rgba(0,0,0,.08) }
+      .header{ padding:18px 20px; border-bottom:1px solid var(--rule) }
+      .header h1{ margin:0 0 6px; font-size:22px }
+      .meta{ color:var(--muted); font-size:14px }
+      .table{ width:100%; border-collapse:collapse }
+      .table th,.table td{ padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top }
+      .table th{ text-align:left; background:#f8fafc; font-weight:600 }
+      .nowrap{ white-space:nowrap }
+      .foot{ padding:12px 20px; color:var(--muted); font-size:12px }
+      @media print{ .toolbar{ display:none } .sheet{ margin:0; border:0; box-shadow:none } }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="#" onclick="window.print()">🖨️ Print</a>
+      <a href="index.html">Back</a>
+    </div>
+    <div class="sheet">
+      <div class="header">
+        <h1 id="title">Daily Cause List</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div style="overflow:auto">
+        <table class="table" id="table">
+          <thead>
+            <tr>
+              <th class="nowrap">S. No.</th>
+              <th>Case Number</th>
+              <th>Parties</th>
+              <th>Court</th>
+              <th>Judge</th>
+              <th>Stage</th>
+              <th class="nowrap">Time</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="foot">Generated from demo data for preview purposes.</div>
+    </div>
+    <script>
+      const payload = JSON.parse(sessionStorage.getItem('causeListPayload') || '{}');
+      document.getElementById('title').textContent = payload.title || 'Daily Cause List';
+      document.getElementById('meta').textContent = `${payload.state || ''} • ${payload.district || ''} • ${payload.courtComplex || ''} • ${payload.date || ''}`;
+      const tbody = document.querySelector('#table tbody');
+      (payload.items || []).forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="nowrap">${row.sn}</td>
+          <td class="nowrap">${row.caseNumber}</td>
+          <td>${row.partyA} v. ${row.partyB}</td>
+          <td>${row.court}</td>
+          <td>${row.judge}</td>
+          <td>${row.stage}</td>
+          <td class="nowrap">${row.time}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      if ((payload.items || []).length === 0){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="7" style="text-align:center; color:#6b7280; padding:20px;">No items</td>`;
+        tbody.appendChild(tr);
+      }
+    </script>
+  </body>
+  </html>
+
+

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ECourts Scraper (Demo)</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">⚖️ ECourts Scraper</div>
+        <ol id="steps" class="steps">
+          <li data-step="1" class="active">Select State</li>
+          <li data-step="2">Select District</li>
+          <li data-step="3">Initialize Session</li>
+          <li data-step="4">Select Case Type</li>
+          <li data-step="5">Enter Case Details</li>
+          <li data-step="6">Solve Captcha</li>
+          <li data-step="7">Search & Results</li>
+        </ol>
+        <a class="admin-link" href="admin.html">Admin & Logs →</a>
+      </aside>
+
+      <main class="content">
+        <section id="step-1" class="card step visible">
+          <h2>Select State</h2>
+          <p class="hint">Choose the state where your case was filed.</p>
+          <select id="stateSelect" class="input">
+            <option value="">Select a state…</option>
+          </select>
+          <div class="actions">
+            <button class="btn primary" id="next-1">Next</button>
+          </div>
+        </section>
+
+        <section id="step-2" class="card step">
+          <h2>Select District</h2>
+          <p class="hint">Choose your district.</p>
+          <select id="districtSelect" class="input">
+            <option value="">Select a district…</option>
+          </select>
+          <div class="actions">
+            <button class="btn" data-prev="1">Previous</button>
+            <button class="btn primary" id="next-2">Next</button>
+          </div>
+        </section>
+
+        <section id="step-3" class="card step">
+          <h2>Initialize Session</h2>
+          <p class="hint">Establish a connection to the selected district’s ECourts portal.</p>
+          <button class="btn primary" id="initSessionBtn">Initialize Session</button>
+          <div id="sessionStatus" class="status"></div>
+          <div class="actions">
+            <button class="btn" data-prev="2">Previous</button>
+            <button class="btn primary" id="next-3" disabled>Next</button>
+          </div>
+        </section>
+
+        <section id="step-4" class="card step">
+          <h2>Select Case Type</h2>
+          <p class="hint">Choose the case category.</p>
+          <select id="caseTypeSelect" class="input">
+            <option value="">Select a case type…</option>
+          </select>
+          <div class="actions">
+            <button class="btn" data-prev="3">Previous</button>
+            <button class="btn primary" id="next-4">Next</button>
+          </div>
+        </section>
+
+        <section id="step-5" class="card step">
+          <h2>Enter Case Details</h2>
+          <div class="grid">
+            <div>
+              <label class="label" for="caseNumber">Case Number</label>
+              <input id="caseNumber" class="input" placeholder="e.g. 133" />
+            </div>
+            <div>
+              <label class="label" for="filingYear">Filing Year</label>
+              <input id="filingYear" class="input" list="yearList" placeholder="2025" />
+              <datalist id="yearList">
+                <option value="2025"></option>
+                <option value="2024"></option>
+                <option value="2023"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" data-prev="4">Previous</button>
+            <button class="btn primary" id="next-5">Next</button>
+          </div>
+        </section>
+
+        <section id="step-6" class="card step">
+          <h2>Solve Captcha</h2>
+          <div class="captcha-row">
+            <canvas id="captchaCanvas" width="220" height="80" class="captcha"></canvas>
+            <button class="btn" id="refreshCaptcha">Refresh</button>
+          </div>
+          <label class="label" for="captchaInput">Captcha Text</label>
+          <input id="captchaInput" class="input" placeholder="Type the characters" />
+          <div class="actions">
+            <button class="btn" data-prev="5">Previous</button>
+            <button class="btn primary" id="searchBtn">Search</button>
+          </div>
+        </section>
+
+        <section id="step-7" class="card step">
+          <h2>Search Results</h2>
+          <div id="resultBanner" class="banner success hidden">Case Found Successfully</div>
+          <div id="resultErrorBanner" class="banner error hidden">No results found or data unavailable</div>
+          <div id="results"></div>
+          <div class="actions">
+            <button class="btn" id="newSearch">New Search</button>
+            <button class="btn primary" id="downloadCauseList">Download Cause List</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
